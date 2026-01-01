@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - IA Express</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f1f3f4;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .form-container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            background: #1a365d;
+            color: white;
+            padding: 40px 30px;
+            border-top: 10px solid #2c5282;
+        }
+
+        .form-header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            font-size: 1em;
+            opacity: 0.95;
+            margin: 5px 0;
+        }
+
+        .form-body {
+            padding: 40px 30px;
+        }
+
+        .required-note {
+            color: #d93025;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section label {
+            display: block;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        .required {
+            color: #d93025;
+            margin-left: 3px;
+        }
+
+        .form-section input[type="text"],
+        .form-section input[type="email"],
+        .form-section input[type="tel"],
+        .form-section select,
+        .form-section textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-section input:focus,
+        .form-section select:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: #1a365d;
+            border-width: 2px;
+            padding: 11px;
+        }
+
+        .form-section textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .help-text {
+            font-size: 0.85em;
+            color: #5f6368;
+            margin-top: 6px;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            margin-top: 10px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"],
+        .checkbox-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #1a365d;
+        }
+
+        .radio-option label,
+        .checkbox-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid #dadce0;
+            margin: 40px 0;
+        }
+
+        .submit-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #dadce0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-submit {
+            background: #1a365d;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1em;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #2c5282;
+        }
+
+        .btn-clear {
+            background: transparent;
+            color: #1a365d;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .success-message {
+            display: none;
+            background: #e6f4ea;
+            border: 1px solid #34a853;
+            color: #137333;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .form-header {
+                padding: 30px 20px;
+            }
+
+            .form-body {
+                padding: 30px 20px;
+            }
+
+            .submit-section {
+                flex-direction: column-reverse;
+                gap: 15px;
+            }
+
+            .btn-submit {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>IA Express</h1>
+            <p>Atelier découverte de l'intelligence artificielle</p>
+            <p>Jeudi 21 mars 2025 • 17h30 - 19h30 • Salle multimédia, Bâtiment B</p>
+        </div>
+
+        <div class="form-body">
+            <p class="required-note">* Obligatoire</p>
+
+            <div id="successMessage" class="success-message">
+                <strong>✓ Inscription envoyée avec succès !</strong><br>
+                Vous recevrez une confirmation par courriel dans les 48 heures.
+            </div>
+
+            <form id="registrationForm">
+                <!-- Informations personnelles -->
+                <div class="form-section">
+                    <label>Nom <span class="required">*</span></label>
+                    <input type="text" name="nom" required>
+                </div>
+
+                <div class="form-section">
+                    <label>Prénom <span class="required">*</span></label>
+                    <input type="text" name="prenom" required>
+                </div>
+
+                <div class="form-section">
+                    <label>Adresse courriel <span class="required">*</span></label>
+                    <input type="email" name="email" required>
+                    <p class="help-text">Utilisez votre adresse universitaire</p>
+                </div>
+
+                <div class="form-section">
+                    <label>Numéro de téléphone <span class="required">*</span></label>
+                    <input type="tel" name="telephone" required>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- Informations académiques -->
+                <div class="form-section">
+                    <label>Filière d'études <span class="required">*</span></label>
+                    <select name="filiere" required>
+                        <option value="">Sélectionnez votre filière</option>
+                        <option value="lettres">Lettres et Sciences Humaines</option>
+                        <option value="sciences">Sciences et Mathématiques</option>
+                        <option value="ingenierie">Ingénierie et Technologie</option>
+                        <option value="gestion">Gestion et Administration</option>
+                        <option value="droit">Droit et Sciences Politiques</option>
+                        <option value="medecine">Médecine et Sciences de la Santé</option>
+                        <option value="arts">Arts et Design</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <label>Niveau d'études <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="licence1" name="niveau" value="licence1" required>
+                            <label for="licence1">Licence 1</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="licence2" name="niveau" value="licence2">
+                            <label for="licence2">Licence 2</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="licence3" name="niveau" value="licence3">
+                            <label for="licence3">Licence 3</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="master1" name="niveau" value="master1">
+                            <label for="master1">Master 1</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="master2" name="niveau" value="master2">
+                            <label for="master2">Master 2</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="doctorat" name="niveau" value="doctorat">
+                            <label for="doctorat">Doctorat</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- Expérience avec l'IA -->
+                <div class="form-section">
+                    <label>Quel est votre niveau d'expérience avec l'intelligence artificielle ? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="debutant" name="experience" value="debutant" required>
+                            <label for="debutant">Débutant (aucune expérience)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="intermediaire" name="experience" value="intermediaire">
+                            <label for="intermediaire">Intermédiaire (j'ai déjà utilisé quelques outils)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="avance" name="experience" value="avance">
+                            <label for="avance">Avancé (j'utilise régulièrement l'IA)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <label>Quels sont vos principaux objectifs pour cet atelier ? <span class="required">*</span></label>
+                    <p class="help-text">Sélectionnez toutes les options qui s'appliquent</p>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="obj1" name="objectifs" value="comprendre">
+                            <label for="obj1">Comprendre les bases de l'IA</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="obj2" name="objectifs" value="outils">
+                            <label for="obj2">Découvrir des outils pratiques pour mes études</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="obj3" name="objectifs" value="productivite">
+                            <label for="obj3">Améliorer ma productivité académique</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="obj4" name="objectifs" value="carriere">
+                            <label for="obj4">Développer des compétences pour ma future carrière</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="obj5" name="objectifs" value="reseau">
+                            <label for="obj5">Rencontrer d'autres étudiants intéressés par l'IA</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- Questions additionnelles -->
+                <div class="form-section">
+                    <label>Avez-vous des besoins particuliers ou des questions concernant l'atelier ?</label>
+                    <textarea name="questions" placeholder="Exemple : besoins d'accessibilité, questions spécifiques, etc."></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label>Comment avez-vous entendu parler de cet événement ? <span class="required">*</span></label>
+                    <select name="source" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="affiche">Affiche sur le campus</option>
+                        <option value="email">Courriel universitaire</option>
+                        <option value="reseaux">Réseaux sociaux</option>
+                        <option value="ami">Recommandation d'un ami</option>
+                        <option value="professeur">Professeur ou enseignant</option>
+                        <option value="site">Site web de l'université</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- Consentement -->
+                <div class="form-section">
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        <label for="consent">J'accepte que mes données soient utilisées dans le cadre de l'organisation de cet événement <span class="required">*</span></label>
+                    </div>
+                    <p class="help-text" style="margin-left: 32px;">Vos informations personnelles ne seront pas partagées avec des tiers et seront uniquement utilisées pour la gestion de cet atelier.</p>
+                </div>
+
+                <div class="submit-section">
+                    <button type="button" class="btn-clear" onclick="document.getElementById('registrationForm').reset()">Effacer le formulaire</button>
+                    <button type="submit" class="btn-submit">Envoyer l'inscription</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Vérifier qu'au moins un objectif est sélectionné
+            const objectifs = document.querySelectorAll('input[name="objectifs"]:checked');
+            if (objectifs.length === 0) {
+                alert('Veuillez sélectionner au moins un objectif pour cet atelier.');
+                return;
+            }
+            
+            // Simuler l'envoi du formulaire
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('registrationForm').reset();
+            
+            // Faire défiler vers le message de succès
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Cacher le message après 5 secondes
+            setTimeout(function() {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
